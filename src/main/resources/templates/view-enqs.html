@@ -1,107 +1,521 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+    <title>View Student Enquiries</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        body {
+            background: #f4f7fb;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #0d47a1, #1976d2);
+            padding: 15px 0;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 9px 15px !important;
+            border-radius: 6px;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            background: rgba(255, 255, 255, 0.18);
+            color: white !important;
+        }
+
+        .logout-link {
+            background: #dc3545;
+            color: white !important;
+        }
+
+        .logout-link:hover {
+            background: #bb2d3b !important;
+        }
+
+        /* Page Content */
+        .page-content {
+            padding-top: 35px;
+            padding-bottom: 40px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-weight: 700;
+            color: #24344d;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #8492a6;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Common Cards */
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            border: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #24344d;
+            margin-bottom: 20px;
+        }
+
+        /* Filter */
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 8px;
+        }
+
+        .form-select {
+            padding: 10px 12px;
+            font-size: 14px;
+            border-radius: 8px;
+            border-color: #dce2ea;
+        }
+
+        .form-select:focus {
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.10);
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        /* Table */
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #f1f5fb;
+            color: #344054;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 15px 12px;
+            border-bottom: 2px solid #e5eaf1;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 14px 12px;
+            font-size: 14px;
+            color: #475467;
+        }
+
+        .table tbody tr:hover {
+            background: #f8faff;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-open {
+            background: #fff3cd;
+            color: #997404;
+        }
+
+        .status-enrolled {
+            background: #d1e7dd;
+            color: #146c43;
+        }
+
+        .status-lost {
+            background: #f8d7da;
+            color: #b02a37;
+        }
+
+        /* Edit Button */
+        .edit-btn {
+            background: #e8f0fe;
+            color: #0d6efd;
+            padding: 6px 13px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #0d6efd;
+            color: white;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 35px !important;
+            text-align: center;
+            color: #8492a6 !important;
+        }
+
+        .empty-state i {
+            font-size: 35px;
+            color: #adb5bd;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 991px) {
+            .navbar .nav-link {
+                margin: 5px 0;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<div class="container">
-    <ul class="nav">
-        <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="dashboard">View Dashboard</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" aria-current="page" href="enquiry">Add Enquiry</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="view-enquiries">View Enquiries</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="logout">Logout</a>
-        </li>
-    </ul>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
 
-    <hr />
+    <div class="container">
 
-    <div class="table-responsive">
-        <h2>View Enquiries</h2>
-        <form th:action="@{/filter-enquiries}" th:object="${filter}" method="post">
-            <table>
-                <tr>
-                    <td>
-                        Select Class Mode :
-                        <select th:field="*{classMode}">
-                            <option value="">-Select-</option>
-                            <option value="Online">Online</option>
-                            <option value="Clasroom">Clasroom</option>
-                        </select>
-                    </td>
-                    <td>
-                        Select Course :
-                        <select th:field="*{courseId}">
-                            <option value="">-Select-</option>
-                            <option th:each="course : ${courses}" th:value="${course.courseId}"
-                                    th:text="${course.courseName}">
-                            </option>
-                        </select>
-                    </td>
-                    <td>
-                        Select Enq Status:
-                        <select th:field="*{enqStatus}">
-                            <option value="">-Select-</option>
-                            <option value="OPEN">Open</option>
-                            <option value="ENROLLED">Enrolled</option>
-                            <option value="LOST">Lost</option>
-                        </select>
-                    </td>
-                    <td>
-                        <input type="submit" value="Filter" class="btn btn-primary" />
-                    </td>
-                </tr>
-            </table>
+        <a class="navbar-brand" th:href="@{/dashboard}">
+            <i class="fa-solid fa-graduation-cap me-2"></i>
+            Counsellor Portal
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/dashboard}">
+                        <i class="fa-solid fa-gauge-high me-1"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/enquiry}">
+                        <i class="fa-solid fa-user-plus me-1"></i>
+                        Add Enquiry
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       th:href="@{/view-enquiries}">
+                        <i class="fa-solid fa-users me-1"></i>
+                        View Enquiries
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link logout-link"
+                       th:href="@{/logout}">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i>
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- Main Content -->
+<div class="container page-content">
+
+    <!-- Page Heading -->
+    <h2 class="page-title">
+        Student Enquiries
+    </h2>
+
+    <p class="page-subtitle">
+        View, filter and manage all student enquiries.
+    </p>
+
+
+    <!-- Filter Section -->
+    <div class="content-card">
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-filter text-primary me-2"></i>
+            Filter Enquiries
+        </h5>
+
+        <form th:action="@{/filter-enquiries}"
+              th:object="${filter}"
+              method="post">
+
+            <div class="row g-3 align-items-end">
+
+                <!-- Class Mode -->
+                <div class="col-lg-3 col-md-6">
+
+                    <label class="form-label">
+                        Select Class Mode
+                    </label>
+
+                    <select th:field="*{classMode}"
+                            class="form-select">
+
+                        <option value="">All Class Modes</option>
+
+                        <option value="Online">Online</option>
+
+                        <option value="Clasroom">Classroom</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Course -->
+                <div class="col-lg-3 col-md-6">
+
+                    <label class="form-label">
+                        Select Course
+                    </label>
+
+                    <select th:field="*{courseId}"
+                            class="form-select">
+
+                        <option value="">All Courses</option>
+
+                        <option th:each="course : ${courses}"
+                                th:value="${course.courseId}"
+                                th:text="${course.courseName}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Enquiry Status -->
+                <div class="col-lg-3 col-md-6">
+
+                    <label class="form-label">
+                        Enquiry Status
+                    </label>
+
+                    <select th:field="*{enqStatus}"
+                            class="form-select">
+
+                        <option value="">All Status</option>
+
+                        <option value="OPEN">Open</option>
+
+                        <option value="ENROLLED">Enrolled</option>
+
+                        <option value="LOST">Lost</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Filter Button -->
+                <div class="col-lg-3 col-md-6">
+
+                    <button type="submit"
+                            class="btn btn-primary filter-btn w-100">
+
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>
+                        Apply Filter
+
+                    </button>
+
+                </div>
+
+            </div>
+
         </form>
 
-        <table class="table table-bordered table-hover">
-            <thead class="table-dark">
-            <th>S.No</th>
-            <th>Student Name</th>
-            <th>Student Phno</th>
-            <th>Course</th>
-            <th>Class Mode</th>
-            <th>Enq Status</th>
-            <th>Action</th>
-            </thead>
-            <tbody>
-            <tr th:each="enq, loopCounter: ${enqs}">
-                <td th:text="${loopCounter.index+1}"></td>
-                <td th:text="${enq.stuName}"></td>
-                <td th:text="${enq.stuPhno}"></td>
-                <td th:text="${enq.course.courseName}"></td>
-                <td th:text="${enq.classMode}"></td>
-                <td th:text="${enq.enqStatus}"></td>
-                <td>
-                    <a th:href="@{'/editEnq?enqId='+${enq.enqId}}">Edit</a>
-                </td>
-            </tr>
-
-            <tr th:if="${enqs.size() == 0}">
-                <td colspan="7">No records found</td>
-            </tr>
-
-            </tbody>
-        </table>
     </div>
+
+
+    <!-- Enquiries Table -->
+    <div class="content-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+            <h5 class="section-heading mb-0">
+                <i class="fa-solid fa-list me-2 text-primary"></i>
+                Enquiry Records
+            </h5>
+
+            <a th:href="@{/enquiry}"
+               class="btn btn-primary btn-sm">
+
+                <i class="fa-solid fa-plus me-1"></i>
+                Add New Enquiry
+
+            </a>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                <tr>
+                    <th>S.No</th>
+                    <th>Student Name</th>
+                    <th>Student Phone</th>
+                    <th>Course</th>
+                    <th>Class Mode</th>
+                    <th>Enquiry Status</th>
+                    <th>Action</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="enq, loopCounter : ${enqs}">
+
+                    <td th:text="${loopCounter.index + 1}"></td>
+
+                    <td>
+                        <i class="fa-solid fa-user text-secondary me-2"></i>
+                        <span th:text="${enq.stuName}"></span>
+                    </td>
+
+                    <td>
+                        <i class="fa-solid fa-phone text-secondary me-2"></i>
+                        <span th:text="${enq.stuPhno}"></span>
+                    </td>
+
+                    <td th:text="${enq.course.courseName}"></td>
+
+                    <td th:text="${enq.classMode}"></td>
+
+                    <td>
+
+                        <span th:if="${enq.enqStatus == 'OPEN'}"
+                              class="status-badge status-open">
+                            <i class="fa-solid fa-clock me-1"></i>
+                            Open
+                        </span>
+
+                        <span th:if="${enq.enqStatus == 'ENROLLED'}"
+                              class="status-badge status-enrolled">
+                            <i class="fa-solid fa-circle-check me-1"></i>
+                            Enrolled
+                        </span>
+
+                        <span th:if="${enq.enqStatus == 'LOST'}"
+                              class="status-badge status-lost">
+                            <i class="fa-solid fa-circle-xmark me-1"></i>
+                            Lost
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a th:href="@{'/editEnq?enqId=' + ${enq.enqId}}"
+                           class="edit-btn">
+
+                            <i class="fa-solid fa-pen-to-square me-1"></i>
+                            Edit
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- No Records -->
+                <tr th:if="${#lists.isEmpty(enqs)}">
+
+                    <td colspan="7" class="empty-state">
+
+                        <i class="fa-solid fa-folder-open d-block"></i>
+
+                        <strong>No Enquiries Found</strong>
+
+                        <p class="mb-0 mt-2">
+                            No student records match your selected filters.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-        crossorigin="anonymous"></script>
-</body>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
 </html>

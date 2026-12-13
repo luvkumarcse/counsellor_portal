@@ -1,104 +1,506 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+    <title>Add Student Enquiry</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #0d47a1, #1976d2);
+            padding: 15px 0;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 9px 15px !important;
+            border-radius: 6px;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            background: rgba(255, 255, 255, 0.18);
+            color: white !important;
+        }
+
+        .logout-link {
+            background: #dc3545;
+            color: white !important;
+        }
+
+        .logout-link:hover {
+            background: #bb2d3b !important;
+        }
+
+        /* Main Content */
+        .page-content {
+            padding-top: 35px;
+            padding-bottom: 40px;
+        }
+
+        .page-title {
+            font-weight: 700;
+            color: #24344d;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            color: #8492a6;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px 35px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .form-icon {
+            width: 60px;
+            height: 60px;
+            background: #e8f0fe;
+            color: #0d6efd;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .form-heading {
+            font-size: 19px;
+            font-weight: 700;
+            color: #24344d;
+            margin-bottom: 5px;
+        }
+
+        .form-description {
+            color: #8492a6;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #344054;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px 13px;
+            font-size: 14px;
+            border-color: #dce2ea;
+            border-radius: 8px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.10);
+        }
+
+        .input-group-text {
+            background: #f8f9fc;
+            color: #6c757d;
+            border-color: #dce2ea;
+        }
+
+        .input-group .form-control {
+            border-left: none;
+        }
+
+        .input-group:focus-within .input-group-text {
+            border-color: #86b7fe;
+        }
+
+        .btn-save {
+            background: #0d6efd;
+            color: white;
+            padding: 11px 28px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .btn-save:hover {
+            background: #0b5ed7;
+            color: white;
+        }
+
+        .btn-reset {
+            padding: 11px 25px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .form-footer {
+            border-top: 1px solid #edf0f4;
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 991px) {
+            .navbar .nav-link {
+                margin: 5px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .form-card {
+                padding: 25px 20px;
+            }
+        }
+        .page-title {
+            font-weight: 700;
+            color: #24344d;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .page-subtitle {
+            color: #8492a6;
+            font-size: 14px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
-    <ul class="nav">
-        <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="dashboard">View Dashboard</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" aria-current="page" href="enquiry">Add Enquiry</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="view-enquiries">View Enquiries</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="logout">Logout</a>
-        </li>
-    </ul>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
 
-    <hr />
+    <div class="container">
 
-    <h2>Add Enquiry</h2>
+        <a class="navbar-brand" th:href="@{/dashboard}">
+            <i class="fa-solid fa-graduation-cap me-2"></i>
+            Counsellor Portal
+        </a>
 
-    <font style="color:green">
-        <p th:text="${smsg}"></p>
-    </font>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
 
-    <font style="color:red">
-        <p th:text="${emsg}"></p>
-    </font>
+            <span class="navbar-toggler-icon"></span>
 
-    <form th:action="@{/enquiry}" th:object="${enqDto}" method="post">
-        <table>
+        </button>
 
-            <tr>
-                <td>Student Name : </td>
-                <td><input type="text" th:field="*{stuName}" required></td>
-                <input type="hidden" th:field="*{enqId}">
-            </tr>
-            <tr>
-                <td>Student Phno :</td>
-                <td><input type="number" th:field="*{stuPhno}" required></td>
-            </tr>
-            <tr>
-                <td>Training Mode :</td>
-                <td>
-                    <select th:field="*{classMode}">
-                        <option value="">-Select-</option>
-                        <option value="Online">Online</option>
-                        <option value="Clasroom">Clasroom</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td>Select Course :</td>
-                <td>
-                    <select th:field="*{courseId}">
-                        <option value="">-Select-</option>
-                        <option th:each="course : ${courses}" th:value="${course.courseId}"
-                                th:text="${course.courseName}">
-                        </option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td>Enquiry Status:</td>
-                <td>
-                    <select th:field="*{enqStatus}" required>
-                        <option value="">-Select-</option>
-                        <option value="OPEN">Open</option>
-                        <option value="ENROLLED">Enrolled</option>
-                        <option value="LOST">Lost</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td></td>
-                <td>
-                    <input type="submit" value="Save" class="btn btn-primary">
-                </td>
-            </tr>
+        <div class="collapse navbar-collapse" id="navbarMenu">
 
-        </table>
-    </form>
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/dashboard}">
+                        <i class="fa-solid fa-gauge-high me-1"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       th:href="@{/enquiry}">
+                        <i class="fa-solid fa-user-plus me-1"></i>
+                        Add Enquiry
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/view-enquiries}">
+                        <i class="fa-solid fa-users me-1"></i>
+                        View Enquiries
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link logout-link"
+                       th:href="@{/logout}">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i>
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<div class="container page-content">
+
+    <div class="text-center mb-4">
+        <h2 class="page-title">Add Student Enquiry</h2>
+
+        <p class="page-subtitle">
+            Register a new student enquiry and manage course details.
+        </p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+
+        <div class="form-icon">
+            <i class="fa-solid fa-user-plus"></i>
+        </div>
+
+        <h5 class="form-heading">Enquiry Information</h5>
+
+        <p class="form-description">
+            Please fill in the student details below.
+        </p>
+
+
+        <!-- Success Message -->
+        <div th:if="${smsg != null}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="fa-solid fa-circle-check me-2"></i>
+
+            <span th:text="${smsg}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+
+        <!-- Error Message -->
+        <div th:if="${emsg != null}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+            <span th:text="${emsg}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+
+        <!-- Enquiry Form -->
+        <form th:action="@{/enquiry}"
+              th:object="${enqDto}"
+              method="post">
+
+            <input type="hidden" th:field="*{enqId}">
+
+            <div class="row g-4">
+
+                <!-- Student Name -->
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Student Name <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+
+                        <input type="text"
+                               th:field="*{stuName}"
+                               class="form-control"
+                               placeholder="Enter student name"
+                               required>
+
+                    </div>
+                </div>
+
+
+                <!-- Student Phone -->
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Student Phone Number <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+
+                        <input type="tel"
+                               th:field="*{stuPhno}"
+                               class="form-control"
+                               placeholder="Enter phone number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+
+                    </div>
+                </div>
+
+
+                <!-- Training Mode -->
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Training Mode <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-laptop"></i>
+                        </span>
+
+                        <select th:field="*{classMode}"
+                                class="form-select"
+                                required>
+
+                            <option value="">Select Training Mode</option>
+
+                            <option value="Online">Online</option>
+
+                            <option value="Clasroom">Classroom</option>
+
+                        </select>
+
+                    </div>
+                </div>
+
+
+                <!-- Course -->
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Select Course <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-book-open"></i>
+                        </span>
+
+                        <select th:field="*{courseId}"
+                                class="form-select"
+                                required>
+
+                            <option value="">Select Course</option>
+
+                            <option th:each="course : ${courses}"
+                                    th:value="${course.courseId}"
+                                    th:text="${course.courseName}">
+                            </option>
+
+                        </select>
+
+                    </div>
+                </div>
+
+
+                <!-- Enquiry Status -->
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Enquiry Status <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </span>
+
+                        <select th:field="*{enqStatus}"
+                                class="form-select"
+                                required>
+
+                            <option value="">Select Status</option>
+
+                            <option value="OPEN">Open</option>
+
+                            <option value="ENROLLED">Enrolled</option>
+
+                            <option value="LOST">Lost</option>
+
+                        </select>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="form-footer d-flex gap-2 flex-wrap">
+
+                <button type="submit" class="btn btn-save">
+
+                    <i class="fa-solid fa-floppy-disk me-2"></i>
+                    Save Enquiry
+
+                </button>
+
+                <button type="reset" class="btn btn-outline-secondary btn-reset">
+
+                    <i class="fa-solid fa-rotate-left me-2"></i>
+                    Reset
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-        crossorigin="anonymous"></script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
 
+</body>
 </html>

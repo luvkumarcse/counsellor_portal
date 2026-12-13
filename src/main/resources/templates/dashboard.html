@@ -1,65 +1,338 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+    <title>Counsellor Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #0d47a1, #1976d2);
+            padding: 15px 0;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 9px 15px !important;
+            border-radius: 6px;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            background: rgba(255, 255, 255, 0.18);
+            color: white !important;
+        }
+
+        .logout-link {
+            background: #dc3545;
+            color: white !important;
+        }
+
+        .logout-link:hover {
+            background: #bb2d3b !important;
+        }
+
+        /* Dashboard */
+        .dashboard-content {
+            padding-top: 35px;
+            padding-bottom: 40px;
+        }
+
+        .dashboard-title {
+            font-weight: 700;
+            color: #24344d;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-subtitle {
+            color: #8492a6;
+            margin-bottom: 30px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            border: none;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .total-icon {
+            background: #e8f0fe;
+            color: #0d6efd;
+        }
+
+        .open-icon {
+            background: #fff3cd;
+            color: #d39e00;
+        }
+
+        .enrolled-icon {
+            background: #d1e7dd;
+            color: #198754;
+        }
+
+        .lost-icon {
+            background: #f8d7da;
+            color: #dc3545;
+        }
+
+        .card-label {
+            color: #8492a6;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24344d;
+            margin-bottom: 0;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 700;
+            color: #24344d;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 991px) {
+            .navbar .nav-link {
+                margin: 5px 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
-    <ul class="nav">
-        <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="dashboard">View Dashboard</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" aria-current="page" href="enquiry">Add Enquiry</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="view-enquiries">View Enquiries</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="logout">Logout</a>
-        </li>
-    </ul>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
 
-    <hr/>
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/dashboard}">
+            <i class="fa-solid fa-graduation-cap me-2"></i>
+            Counsellor Portal
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       th:href="@{/dashboard}">
+                        <i class="fa-solid fa-gauge-high me-1"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/enquiry}">
+                        <i class="fa-solid fa-user-plus me-1"></i>
+                        Add Enquiry
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/view-enquiries}">
+                        <i class="fa-solid fa-users me-1"></i>
+                        View Enquiries
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link logout-link"
+                       th:href="@{/logout}">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i>
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
 
 
+<!-- Dashboard Content -->
+<div class="container dashboard-content">
+
+    <!-- Heading -->
+    <div class="mb-4">
+
+        <h2 class="dashboard-title">
+            Dashboard Overview
+        </h2>
+
+        <p class="dashboard-subtitle">
+            Welcome to your Counsellor Management Dashboard.
+            Here's a summary of your enquiries.
+        </p>
+
+    </div>
 
 
-    <h2>Dashboard Page</h2>
-    <table>
+    <!-- Dashboard Cards -->
+    <h5 class="section-heading">
+        <i class="fa-solid fa-chart-pie me-2 text-primary"></i>
+        Enquiry Statistics
+    </h5>
 
-        <tr>
-            <td>Total Enquiries : </td>
-            <td th:text="${dashboardInfo.totalEnqs}"></td>
-        </tr>
-        <tr>
-            <td>Open Enquiries : </td>
-            <td th:text="${dashboardInfo.openEnqs}"></td>
-        </tr>
-        <tr>
-            <td>Enrolled Enquiries : </td>
-            <td th:text="${dashboardInfo.enrolledEnqs}"></td>
-        </tr>
-        <tr>
-            <td>Lost Enquiries : </td>
-            <td th:text="${dashboardInfo.lostEnqs}"></td>
-        </tr>
+    <div class="row g-4">
+
+        <!-- Total Enquiries -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon total-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <p class="card-label">Total Enquiries</p>
+
+                <h3 class="card-number"
+                    th:text="${dashboardInfo.totalEnqs}">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
 
 
-    </table>
+        <!-- Open Enquiries -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon open-icon">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+
+                <p class="card-label">Open Enquiries</p>
+
+                <h3 class="card-number"
+                    th:text="${dashboardInfo.openEnqs}">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- Enrolled Enquiries -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon enrolled-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <p class="card-label">Enrolled Enquiries</p>
+
+                <h3 class="card-number"
+                    th:text="${dashboardInfo.enrolledEnqs}">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- Lost Enquiries -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon lost-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+                <p class="card-label">Lost Enquiries</p>
+
+                <h3 class="card-number"
+                    th:text="${dashboardInfo.lostEnqs}">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-        crossorigin="anonymous"></script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
 
+</body>
 </html>
